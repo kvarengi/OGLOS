@@ -1,0 +1,36 @@
+{
+  "nodes": {
+    "55c8443d-f591-4ff6-9f31-040ad5649b25": {
+      "id": "55c8443d-f591-4ff6-9f31-040ad5649b25",
+      "label": "cat",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "attributes": {}
+    },
+    "9dd313cf-0bb1-48e5-858f-2b710d07270a": {
+      "id": "9dd313cf-0bb1-48e5-858f-2b710d07270a",
+      "label": "pet",
+      "vector": [
+        0.9238766724085287,
+        0.3826903371909773,
+        0.0,
+        0.0
+      ],
+      "attributes": {}
+    }
+  },
+  "relations": [
+    {
+      "id": "ffb65886-9e22-470d-be47-57b28ee7f7e8",
+      "source_id": "55c8443d-f591-4ff6-9f31-040ad5649b25",
+      "target_id": "9dd313cf-0bb1-48e5-858f-2b710d07270a",
+      "label": "is_a",
+      "weight": 1.0,
+      "transform": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oglos"
+version = "0.1.0"
+description = "OGLOS: Minimal Associative Semantic Network (MASN) primitives for neural systems"
+readme = "README.md"
+authors = [
+  { name = "OGLOS Maintainers" }
+]
+requires-python = ">=3.9"
+license = { text = "GPL-3.0-or-later" }
+keywords = ["MASN", "semantics", "quaternion", "knowledge-graph", "neural" ]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Operating System :: OS Independent"
+]
+dependencies = [
+  "pyquaternion>=0.9.9",
+  "pydantic>=2.7.0"
+]
+
+[project.urls]
+Homepage = "https://example.com/oglos"
+
+[project.scripts]
+oglos-resonate = "oglos.cli:resonate_cmd"
+oglos-pr-template = "oglos.cli:pr_template_cmd"
+oglos-nutation = "oglos.cli:nutation_cmd"
+oglos-epoch-resonate = "oglos.cli:epoch_resonate_cmd"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oglos*"]

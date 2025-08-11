@@ -1,0 +1,2 @@
+{"node_id": "a9d6e24d-0711-4703-ade2-921f90c763f3", "label": "pet", "aggregated_score": 32.11508833818035, "interval": [-27.0, 476.0], "samples": 16}
+{"node_id": "6c3336ab-3e05-4135-9229-688f9753b937", "label": "cat", "aggregated_score": 4.776459559660575, "interval": [-27.0, 476.0], "samples": 16}
