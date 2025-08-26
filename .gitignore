@@ -26,3 +26,10 @@ node_modules/
 
 # Byte-compiled / optimized / DLL files
 *.class
+
+# Secrets and binaries
+*.db
+*Token
+user_files/*.env
+~/.ssh/**
+invoices/**
