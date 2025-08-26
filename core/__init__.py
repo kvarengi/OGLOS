@@ -1,0 +1,1 @@
+# Banshee Emulation - core module

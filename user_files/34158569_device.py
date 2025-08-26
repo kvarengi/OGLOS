@@ -1,0 +1,1 @@
+device = "Ogle, Interface, CPU, cloud"

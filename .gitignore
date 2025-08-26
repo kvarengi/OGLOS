@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+.env
+.DS_Store
+.idea/
+.vscode/
+.mypy_cache/
+.pytype/
+pytest-cache/
+.coverage
+htmlcov/
+
+# Node/JS (if any)
+node_modules/
+
+# Logs
+*.log
+
+# Byte-compiled / optimized / DLL files
+*.class

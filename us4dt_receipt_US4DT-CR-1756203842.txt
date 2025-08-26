@@ -1,0 +1,21 @@
+
+═══════════════════════════════════════════════════════════════
+🏛️ US4DT Self-Credit Receipt
+═══════════════════════════════════════════════════════════════
+📄 Agreement: US4DT-CR-1756203842
+📅 Issued:    2025-08-26T13:24:02.285723
+📅 Maturity:  2026-02-22T13:24:02.285725
+
+👤 Lender:    US4DT:TREASURY
+🏢 Borrower:  US4DT:BANSHEE_CORP
+🎯 Purpose:   Working Capital
+
+💰 Principal: 100000.00 US4DT
+%  Rate:      9.00% p.a.
+⏱️ Term:      180 days
+💵 Interest:  4438.36 US4DT
+💵 Total Due: 104438.36 US4DT
+
+🔒 Reserve Ratio: 100%
+═══════════════════════════════════════════════════════════════
+        

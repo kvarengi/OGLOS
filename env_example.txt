@@ -1,0 +1,15 @@
+# Telegram Bot Configuration
+TELEGRAM_TOKEN=your_telegram_bot_token_here
+ADMIN_USER_IDS=123456789,987654321
+
+# Web3 RPC URLs
+ETHEREUM_RPC_URL=https://mainnet.infura.io/v3/your-project-id
+POLYGON_RPC_URL=https://polygon-rpc.com
+BSC_RPC_URL=https://bsc-dataseed.binance.org
+
+# TON Configuration
+TON_API_KEY=your_ton_api_key_here
+TON_NETWORK=mainnet
+
+# Database Configuration
+DATABASE_URL=sqlite:///web3_bot.db

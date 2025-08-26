@@ -1,0 +1,21 @@
+══════════════════════════════════════════════════════════════
+📄 INVOICE
+══════════════════════════════════════════════════════════════
+🧾 Invoice:   INV-20250826-dimematch
+📅 Date:      2025-08-26
+👤 User:      @dimematch (Dime Match)
+🏷️ Role:      architect
+👛 Wallet:    @dimematch
+
+⏱️ Hours:     6.5
+💵 Rate/h:    600 RUB
+💰 Base:      3900.00 RUB
+🎁 Bonuses:   500 RUB
+➖ Deductions: 0 RUB
+——————————————————————————————————————————————————————————————
+✅ TOTAL:     4400.00 RUB
+
+🗒️ Tasks:
+ - EVA theme
+ - OGL module
+ - Security fixes

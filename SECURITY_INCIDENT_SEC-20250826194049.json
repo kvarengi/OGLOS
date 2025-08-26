@@ -1,0 +1,47 @@
+{
+  "executive_summary": "\n═══════════════════════════════════════════════════════════════\n🚨 ЭКСТРЕННЫЙ ОТЧЕТ О НАРУШЕНИИ БЕЗОПАСНОСТИ\n═══════════════════════════════════════════════════════════════\n📄 Incident ID: SEC-20250826194049\n📅 Дата: 2025-08-26 19:40:49\n🔒 Классификация: CONFIDENTIAL\n⚠️ Критичность: HIGH\n\n═══════════════════════════════════════════════════════════════\n📋 КРАТКОЕ ОПИСАНИЕ\n═══════════════════════════════════════════════════════════════\n🎯 Тип инцидента: Хардкод чувствительных данных\n📱 Проблема: Номер телефона хардкоден в исходном коде\n📍 Расположение: finance/telegram_profile_extractor.py:76\n👤 Затронутый пользователь: @dimematch (ID: 34158569)\n\n═══════════════════════════════════════════════════════════════\n⚠️ РИСКИ\n═══════════════════════════════════════════════════════════════\n🔴 Конфиденциальность: ВЫСОКИЙ\n🟡 Целостность: СРЕДНИЙ  \n🟢 Доступность: НИЗКИЙ\n💰 Финансовый риск: ВЫСОКИЙ\n🏢 Репутационный риск: СРЕДНИЙ\n\n═══════════════════════════════════════════════════════════════\n🚀 НЕМЕДЛЕННЫЕ ДЕЙСТВИЯ\n═══════════════════════════════════════════════════════════════\n1. ⚡ КРИТИЧНО: Удалить хардкод номера телефона\n2. 🔄 Заменить на переменные окружения  \n3. 🔍 Аудит всего кода на чувствительные данные\n4. 📚 Обучение команды безопасной разработке\n\n═══════════════════════════════════════════════════════════════\n📊 Отчет подготовлен: Maestro Claude (Security Officer)\n📧 Адресат: Михал (Security Chief)\n🔒 Требует немедленного внимания руководства\n═══════════════════════════════════════════════════════════════\n",
+  "detailed_analysis": {
+    "incident_id": "SEC-20250826194049",
+    "security_findings": {
+      "incident_type": "Hardcoded Sensitive Data",
+      "vulnerability": "Phone number hardcoded in source code",
+      "affected_file": "finance/telegram_profile_extractor.py",
+      "line_number": 76,
+      "exposed_data": {
+        "phone_number": "+7900*****67",
+        "user": "dimematch",
+        "user_id": 34158569
+      },
+      "discovery_method": "Code review during withdrawal request",
+      "potential_impact": [
+        "Personal data exposure",
+        "Identity verification bypass",
+        "Social engineering attacks",
+        "Unauthorized access to financial operations"
+      ],
+      "root_cause": "Test data hardcoded in production code",
+      "data_source": "Manually entered test data in _load_known_profiles() method"
+    },
+    "risk_assessment": {
+      "confidentiality_risk": "HIGH",
+      "integrity_risk": "MEDIUM",
+      "availability_risk": "LOW",
+      "financial_risk": "HIGH",
+      "reputation_risk": "MEDIUM",
+      "compliance_risk": "HIGH"
+    },
+    "remediation_steps": [
+      "НЕМЕДЛЕННО удалить хардкод телефонных номеров из кода",
+      "Заменить на заглушки или переменные окружения",
+      "Провести аудит всего кода на предмет хардкода чувствительных данных",
+      "Внедрить автоматические проверки в CI/CD пайплайн",
+      "Обучить разработчиков правилам безопасной разработки",
+      "Внедрить систему управления секретами"
+    ],
+    "analyst": "Maestro Claude (Security Officer)",
+    "report_timestamp": "2025-08-26T19:40:49.324789"
+  },
+  "remediation_patch": "\n# SECURITY PATCH - Удаление хардкода номера телефона\n\n# БЫЛО (УЯЗВИМО):\n\"dimematch\": TelegramProfile(\n    user_id=34158569,\n    username=\"dimematch\", \n    first_name=\"Dime\",\n    last_name=\"Match\",\n    phone_number=\"+7900*****67\",  # ⚠️ ХАРДКОД НОМЕРА ТЕЛЕФОНА\n    bio=\"Python Developer & Blockchain Architect\"\n)\n\n# ДОЛЖНО БЫТЬ (БЕЗОПАСНО):\n\"dimematch\": TelegramProfile(\n    user_id=34158569,\n    username=\"dimematch\",\n    first_name=\"Dime\", \n    last_name=\"Match\",\n    phone_number=os.getenv(\"DEMO_PHONE_DIMEMATCH\", \"***masked***\"),\n    bio=\"Python Developer & Blockchain Architect\"\n)\n",
+  "classification": "CONFIDENTIAL",
+  "severity": "HIGH"
+}

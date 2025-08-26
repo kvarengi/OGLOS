@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+
+{% block title %}{{ corpus.name }} - OGLOS Corpus Viewer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                <li class="breadcrumb-item active">{{ corpus.name }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary mb-3">
+                <i class="fas fa-cube me-3"></i>
+                {{ corpus.name }}
+            </h1>
+            <span class="type-badge type-{{ corpus.stats.dominant_type.lower() }} fs-5">
+                {{ corpus.stats.dominant_type }}
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Статистика корпуса -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-chart-line me-2"></i>
+                Статистика корпуса
+            </h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{ corpus.stats.word_count }}</div>
+                    <div class="stat-label">Слов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ "%.2f"|format(corpus.stats.total_score) }}</div>
+                    <div class="stat-label">Общий Ogle Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ "%.2f"|format(corpus.stats.information_mass) }}</div>
+                    <div class="stat-label">Информационная масса</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ "%.2f"|format(corpus.stats.density) }}</div>
+                    <div class="stat-label">Плотность информации</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ "%.2f"|format(corpus.stats.resonance) }} Hz</div>
+                    <div class="stat-label">Резонансная частота</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Распределение по типам -->
+<div class="row mb-5">
+    <div class="col-md-6">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-pie-chart me-2"></i>
+                Распределение по типам Оглов
+            </h3>
+            <canvas id="typeChart" width="400" height="300"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-list me-2"></i>
+                Детальная статистика
+            </h3>
+            <div class="stat-item">
+                <span class="stat-label">Trinity</span>
+                <span class="stat-value">{{ corpus.stats.trinity_count }} слов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Space</span>
+                <span class="stat-value">{{ corpus.stats.space_count }} слов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">See</span>
+                <span class="stat-value">{{ corpus.stats.see_count }} слов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Echo</span>
+                <span class="stat-value">{{ corpus.stats.echo_count }} слов</span>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="stat-item">
+                <span class="stat-label">Доминирующий тип</span>
+                <span class="stat-value">
+                    <span class="type-badge type-{{ corpus.stats.dominant_type.lower() }}">
+                        {{ corpus.stats.dominant_type }}
+                    </span>
+                </span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Процент доминирующего типа</span>
+                <span class="stat-value">
+                    {% set dominant_count = corpus.stats.trinity_count if corpus.stats.dominant_type == 'TRINITY' else corpus.stats.space_count if corpus.stats.dominant_type == 'SPACE' else corpus.stats.see_count if corpus.stats.dominant_type == 'SEE' else corpus.stats.echo_count %}
+                    {{ "%.1f"|format(dominant_count / corpus.stats.word_count * 100) }}%
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Прогресс-бары типов -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-bars me-2"></i>
+                Визуализация распределения
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-bold">Trinity</span>
+                            <span>{{ corpus.stats.trinity_count }} ({{ "%.1f"|format(corpus.stats.trinity_count / corpus.stats.word_count * 100) }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-primary" style="width: {{ corpus.stats.trinity_count / corpus.stats.word_count * 100 }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-bold">Space</span>
+                            <span>{{ corpus.stats.space_count }} ({{ "%.1f"|format(corpus.stats.space_count / corpus.stats.word_count * 100) }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-purple" style="width: {{ corpus.stats.space_count / corpus.stats.word_count * 100 }}%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-bold">See</span>
+                            <span>{{ corpus.stats.see_count }} ({{ "%.1f"|format(corpus.stats.see_count / corpus.stats.word_count * 100) }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-success" style="width: {{ corpus.stats.see_count / corpus.stats.word_count * 100 }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-bold">Echo</span>
+                            <span>{{ corpus.stats.echo_count }} ({{ "%.1f"|format(corpus.stats.echo_count / corpus.stats.word_count * 100) }}%)</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-warning" style="width: {{ corpus.stats.echo_count / corpus.stats.word_count * 100 }}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Содержимое корпуса -->
+<div class="row">
+    <div class="col-12">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-file-text me-2"></i>
+                Содержимое корпуса
+            </h3>
+            
+            <!-- Фильтры -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" id="wordSearch" placeholder="Поиск слов...">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="typeFilter" id="allTypes" value="all" checked>
+                        <label class="btn btn-outline-primary" for="allTypes">Все типы</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="trinityFilter" value="trinity">
+                        <label class="btn btn-outline-primary" for="trinityFilter">Trinity</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="spaceFilter" value="space">
+                        <label class="btn btn-outline-primary" for="spaceFilter">Space</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="seeFilter" value="see">
+                        <label class="btn btn-outline-primary" for="seeFilter">See</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="echoFilter" value="echo">
+                        <label class="btn btn-outline-primary" for="echoFilter">Echo</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Список слов -->
+            <div class="word-list" id="wordList">
+                <!-- Слова будут загружены через JavaScript -->
+            </div>
+            
+            <!-- Пагинация -->
+            <div class="d-flex justify-content-center mt-4">
+                <nav aria-label="Навигация по словам">
+                    <ul class="pagination" id="pagination">
+                        <!-- Пагинация будет создана через JavaScript -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Кнопка возврата -->
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <a href="/" class="btn btn-primary btn-lg">
+            <i class="fas fa-arrow-left me-2"></i>
+            Вернуться к обзору корпусов
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Данные корпуса
+const corpusData = {{ corpus | tojson }};
+
+// График распределения типов
+const typeCtx = document.getElementById('typeChart').getContext('2d');
+const typeChart = new Chart(typeCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Trinity', 'Space', 'See', 'Echo'],
+        datasets: [{
+            data: [
+                corpusData.stats.trinity_count,
+                corpusData.stats.space_count,
+                corpusData.stats.see_count,
+                corpusData.stats.echo_count
+            ],
+            backgroundColor: [
+                '#3b82f6', // Trinity
+                '#8b5cf6', // Space
+                '#10b981', // See
+                '#f59e0b'  // Echo
+            ],
+            borderWidth: 3,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    padding: 20,
+                    usePointStyle: true
+                }
+            }
+        }
+    }
+});
+
+// Парсинг слов из контента корпуса
+function parseWordsFromContent(content) {
+    const lines = content.split('\n');
+    const words = [];
+    
+    for (let line of lines) {
+        if (line.match(/^\d+\.\s+\w+\s+\|\s+Score:/)) {
+            const parts = line.split('|');
+            if (parts.length >= 2) {
+                const wordPart = parts[0].split('.')[1].trim();
+                const scorePart = parts[1].split(':')[1].trim();
+                
+                words.push({
+                    word: wordPart,
+                    score: parseFloat(scorePart)
+                });
+            }
+        }
+    }
+    
+    return words;
+}
+
+// Глобальные переменные
+let allWords = parseWordsFromContent(corpusData.content);
+let filteredWords = [...allWords];
+let currentPage = 1;
+const wordsPerPage = 50;
+
+// Функция отображения слов
+function displayWords() {
+    const wordList = document.getElementById('wordList');
+    const startIndex = (currentPage - 1) * wordsPerPage;
+    const endIndex = startIndex + wordsPerPage;
+    const pageWords = filteredWords.slice(startIndex, endIndex);
+    
+    wordList.innerHTML = '';
+    
+    pageWords.forEach((wordData, index) => {
+        const wordElement = document.createElement('div');
+        wordElement.className = 'word-item';
+        wordElement.innerHTML = `
+            <div class="fw-bold">${wordData.word}</div>
+            <small class="text-muted">Score: ${wordData.score.toFixed(3)}</small>
+        `;
+        wordList.appendChild(wordElement);
+    });
+    
+    updatePagination();
+}
+
+// Функция обновления пагинации
+function updatePagination() {
+    const pagination = document.getElementById('pagination');
+    const totalPages = Math.ceil(filteredWords.length / wordsPerPage);
+    
+    pagination.innerHTML = '';
+    
+    // Кнопка "Предыдущая"
+    const prevLi = document.createElement('li');
+    prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+    prevLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Предыдущая</a>`;
+    pagination.appendChild(prevLi);
+    
+    // Номера страниц
+    for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#" onclick="changePage(${i})">${i}</a>`;
+        pagination.appendChild(li);
+    }
+    
+    // Кнопка "Следующая"
+    const nextLi = document.createElement('li');
+    nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+    nextLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Следующая</a>`;
+    pagination.appendChild(nextLi);
+}
+
+// Функция смены страницы
+function changePage(page) {
+    const totalPages = Math.ceil(filteredWords.length / wordsPerPage);
+    if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        displayWords();
+    }
+}
+
+// Функция фильтрации
+function filterWords() {
+    const searchTerm = document.getElementById('wordSearch').value.toLowerCase();
+    const typeFilter = document.querySelector('input[name="typeFilter"]:checked').value;
+    
+    filteredWords = allWords.filter(wordData => {
+        const matchesSearch = wordData.word.toLowerCase().includes(searchTerm);
+        const matchesType = typeFilter === 'all' || wordData.type === typeFilter;
+        return matchesSearch && matchesType;
+    });
+    
+    currentPage = 1;
+    displayWords();
+}
+
+// Обработчики событий
+document.addEventListener('DOMContentLoaded', function() {
+    displayWords();
+    
+    // Поиск
+    document.getElementById('wordSearch').addEventListener('input', filterWords);
+    
+    // Фильтры по типу
+    document.querySelectorAll('input[name="typeFilter"]').forEach(radio => {
+        radio.addEventListener('change', filterWords);
+    });
+});
+
+// Дополнительные стили для прогресс-баров
+document.addEventListener('DOMContentLoaded', function() {
+    const style = document.createElement('style');
+    style.textContent = `
+        .bg-purple { background-color: #8b5cf6 !important; }
+        .progress { border-radius: 10px; }
+        .progress-bar { border-radius: 10px; }
+    `;
+    document.head.appendChild(style);
+});
+</script>
+{% endblock %}
+
+

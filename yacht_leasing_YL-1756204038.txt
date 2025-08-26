@@ -1,0 +1,30 @@
+
+═══════════════════════════════════════════════════════════════
+⛴️ US4DT YACHT LEASING CONTRACT (HOSPI ESCROW)
+═══════════════════════════════════════════════════════════════
+📄 Lease ID: YL-1756204038
+🛥️ Yacht:   Banshee Queen 88
+
+Lessor:   US4DT:BANSHEE_LEASING
+Lessee:   US4DT:BANSHEE_CORP
+Escrow:   ESCROW:HOSPI
+Currency: US4DT
+
+Start:    2025-08-26T13:27:18.200345
+End:      2027-08-16T13:27:18.200345
+
+Total Price:        1200000.00 US4DT
+Advance (20.00%): 240000.00 US4DT
+Financed Principal: 960000.00 US4DT
+Term: 24 months @ 12.00% p.a.
+Service Fee: 2500.00 US4DT / month
+Events Included: 2 per month
+
+Payment Schedule (first 5 rows):
+  #01 | due 2025-09-25 | int 9600.00 | princ 35590.53 | fee 2500.00 | total 47690.53
+  #02 | due 2025-10-25 | int 9244.09 | princ 35946.44 | fee 2500.00 | total 47690.53
+  #03 | due 2025-11-24 | int 8884.63 | princ 36305.90 | fee 2500.00 | total 47690.53
+  #04 | due 2025-12-24 | int 8521.57 | princ 36668.96 | fee 2500.00 | total 47690.53
+  #05 | due 2026-01-23 | int 8154.88 | princ 37035.65 | fee 2500.00 | total 47690.53
+...
+═══════════════════════════════════════════════════════════════

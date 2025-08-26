@@ -1,0 +1,19 @@
+══════════════════════════════════════════════════════════════
+📄 INVOICE
+══════════════════════════════════════════════════════════════
+🧾 Invoice:   INV-20250826-admin
+📅 Date:      2025-08-26
+👤 User:      @admin (Admin)
+🏷️ Role:      ops
+👛 Wallet:    @admin
+
+⏱️ Hours:     3.0
+💵 Rate/h:    600 RUB
+💰 Base:      1800.00 RUB
+🎁 Bonuses:   0 RUB
+➖ Deductions: 200 RUB
+——————————————————————————————————————————————————————————————
+✅ TOTAL:     1600.00 RUB
+
+🗒️ Tasks:
+ - Cloud orchestration

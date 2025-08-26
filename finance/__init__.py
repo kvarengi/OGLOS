@@ -1,0 +1,1 @@
+# Banshee Emulation - finance module

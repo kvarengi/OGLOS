@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block title %}OGLOS Corpus Viewer - Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="fas fa-brain me-3"></i>
+                OGLOS Corpus Viewer
+            </h1>
+            <p class="lead text-muted">
+                Интерактивный просмотр 7 лингвистических корпусов русского языка<br>
+                на основе квантовой парадигмы OgleMetaParallax
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Общая статистика -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-chart-pie me-2"></i>
+                Общая статистика
+            </h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-corpuses">7</div>
+                    <div class="stat-label">Корпусов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-words">552</div>
+                    <div class="stat-label">Слов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-mass">58,779</div>
+                    <div class="stat-label">Информационная масса</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avg-mass">8,397</div>
+                    <div class="stat-label">Средняя масса</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- График распределения типов -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-chart-bar me-2"></i>
+                Распределение по типам Оглов
+            </h3>
+            <div class="row">
+                <div class="col-md-8">
+                    <canvas id="typeChart" width="400" height="200"></canvas>
+                </div>
+                <div class="col-md-4">
+                    <div class="type-legend">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="type-badge type-trinity me-2">Trinity</div>
+                            <span id="trinity-count">358 слов</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="type-badge type-see me-2">See</div>
+                            <span id="see-count">165 слов</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="type-badge type-echo me-2">Echo</div>
+                            <span id="echo-count">27 слов</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="type-badge type-space me-2">Space</div>
+                            <span id="space-count">2 слова</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Карточки корпусов -->
+<div class="row">
+    <div class="col-12">
+        <h3 class="text-center mb-4">
+            <i class="fas fa-cubes me-2"></i>
+            Лингвистические корпуса
+        </h3>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for corpus in corpuses %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="corpus-card">
+            <div class="corpus-header">
+                <h5 class="mb-2">{{ corpus.name }}</h5>
+                <span class="type-badge type-{{ corpus.dominant_type.lower() }}">
+                    {{ corpus.dominant_type }}
+                </span>
+            </div>
+            <div class="corpus-body">
+                <div class="stat-item">
+                    <span class="stat-label">Слов</span>
+                    <span class="stat-value">{{ corpus.word_count }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Информационная масса</span>
+                    <span class="stat-value">{{ "%.2f"|format(corpus.information_mass) }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Плотность</span>
+                    <span class="stat-value">{{ "%.2f"|format(corpus.density) }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Резонанс</span>
+                    <span class="stat-value">{{ "%.2f"|format(corpus.resonance) }} Hz</span>
+                </div>
+                
+                <!-- Прогресс-бары для типов -->
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Trinity</small>
+                        <small>{{ corpus.trinity_count }}</small>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ (corpus.trinity_count / corpus.word_count * 100) if corpus.word_count > 0 else 0 }}%"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-2">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>See</small>
+                        <small>{{ corpus.see_count }}</small>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ (corpus.see_count / corpus.word_count * 100) if corpus.word_count > 0 else 0 }}%"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-2">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Echo</small>
+                        <small>{{ corpus.echo_count }}</small>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ (corpus.echo_count / corpus.word_count * 100) if corpus.word_count > 0 else 0 }}%"></div>
+                    </div>
+                </div>
+                
+                <div class="mt-2">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Space</small>
+                        <small>{{ corpus.space_count }}</small>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ (corpus.space_count / corpus.word_count * 100) if corpus.word_count > 0 else 0 }}%"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="/corpus/{{ corpus.id }}" class="btn btn-primary">
+                        <i class="fas fa-eye me-2"></i>
+                        Подробнее
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- График резонансных частот -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="content-section">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-wave-square me-2"></i>
+                Резонансные частоты корпусов
+            </h3>
+            <canvas id="resonanceChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Данные корпусов
+const corpuses = {{ corpuses | tojson }};
+
+// График распределения типов
+const typeCtx = document.getElementById('typeChart').getContext('2d');
+const typeChart = new Chart(typeCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Trinity', 'See', 'Echo', 'Space'],
+        datasets: [{
+            data: [
+                corpuses.reduce((sum, c) => sum + c.trinity_count, 0),
+                corpuses.reduce((sum, c) => sum + c.see_count, 0),
+                corpuses.reduce((sum, c) => sum + c.echo_count, 0),
+                corpuses.reduce((sum, c) => sum + c.space_count, 0)
+            ],
+            backgroundColor: [
+                '#3b82f6', // Trinity
+                '#10b981', // See
+                '#f59e0b', // Echo
+                '#8b5cf6'  // Space
+            ],
+            borderWidth: 2,
+            borderColor: '#fff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+
+// График резонансных частот
+const resonanceCtx = document.getElementById('resonanceChart').getContext('2d');
+const resonanceChart = new Chart(resonanceCtx, {
+    type: 'line',
+    data: {
+        labels: corpuses.map(c => c.name.split('(')[0].trim()),
+        datasets: [{
+            label: 'Резонансная частота (Hz)',
+            data: corpuses.map(c => c.resonance),
+            borderColor: '#6366f1',
+            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                title: {
+                    display: true,
+                    text: 'Частота (Hz)'
+                }
+            },
+            x: {
+                title: {
+                    display: true,
+                    text: 'Корпуса'
+                }
+            }
+        }
+    }
+});
+
+// Обновление статистики
+document.addEventListener('DOMContentLoaded', function() {
+    const totalWords = corpuses.reduce((sum, c) => sum + c.word_count, 0);
+    const totalMass = corpuses.reduce((sum, c) => sum + c.information_mass, 0);
+    const avgMass = totalMass / corpuses.length;
+    
+    document.getElementById('total-words').textContent = totalWords.toLocaleString();
+    document.getElementById('total-mass').textContent = totalMass.toLocaleString('en-US', {maximumFractionDigits: 0});
+    document.getElementById('avg-mass').textContent = avgMass.toLocaleString('en-US', {maximumFractionDigits: 0});
+    
+    // Обновление счетчиков типов
+    const trinityCount = corpuses.reduce((sum, c) => sum + c.trinity_count, 0);
+    const seeCount = corpuses.reduce((sum, c) => sum + c.see_count, 0);
+    const echoCount = corpuses.reduce((sum, c) => sum + c.echo_count, 0);
+    const spaceCount = corpuses.reduce((sum, c) => sum + c.space_count, 0);
+    
+    document.getElementById('trinity-count').textContent = `${trinityCount} слов`;
+    document.getElementById('see-count').textContent = `${seeCount} слов`;
+    document.getElementById('echo-count').textContent = `${echoCount} слов`;
+    document.getElementById('space-count').textContent = `${spaceCount} слов`;
+});
+
+// Анимация появления карточек
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.corpus-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+{% endblock %}
+
+

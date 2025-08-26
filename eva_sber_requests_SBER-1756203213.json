@@ -1,0 +1,233 @@
+{
+  "batch_id": "SBER-1756203213",
+  "designer": "Ева Криэйтив",
+  "company": "Banshee Emulation Corporation",
+  "ai_service": "Сбер ИИ - Kandinsky",
+  "total_images": 5,
+  "created_at": "2025-08-26T13:13:33.733237",
+  "estimated_cost": 250,
+  "currency": "RUB",
+  "requests": [
+    {
+      "method": "POST",
+      "endpoint": "https://api.sber.ru/kandinsky/v2/generate",
+      "headers": {
+        "Authorization": "Bearer YOUR_SBER_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "prompt": "\nСоздай корпоративный портрет CEO технологической компании в стиле премиум бизнеса.\nМужчина в деловом костюме, уверенный взгляд, на фоне современного офиса с AI-технологиями.\nЦветовая схема: темно-синий, серебристый, белый.\nСтиль: фотореалистичный, профессиональный, премиум качество.\nЭлементы: голограммы данных, футуристичные экраны, логотип \"Banshee Emulation\".\nОсвещение: мягкое студийное освещение, подчеркивающее статус и авторитет.\n",
+        "style": "realistic",
+        "resolution": "1024x1024",
+        "aspect_ratio": "1:1",
+        "quality": "high",
+        "steps": 50,
+        "guidance_scale": 7.5,
+        "negative_prompt": "размытость, низкое качество, искажения, водяные знаки",
+        "seed": null,
+        "batch_size": 1
+      },
+      "metadata": {
+        "designer": "Ева Криэйтив",
+        "company": "Banshee Emulation Corporation",
+        "image_id": "EVA-001",
+        "title": "CEO CHERE CHEF CLAUDE - Корпоративный портрет",
+        "category": "corporate_portrait",
+        "keywords": [
+          "corporate",
+          "premium",
+          "CEO",
+          "technology",
+          "professional",
+          "leadership"
+        ],
+        "color_palette": [
+          "#1a1a2e",
+          "#16213e",
+          "#0f3460",
+          "#e94560",
+          "silver",
+          "white"
+        ],
+        "created_at": "2025-08-26T13:13:33.733239"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "https://api.sber.ru/kandinsky/v2/generate",
+      "headers": {
+        "Authorization": "Bearer YOUR_SBER_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "prompt": "\nРазработай современный логотип для AI-корпорации \"Banshee Emulation\".\nКонцепция: сочетание мифической банши с технологичными элементами.\nЭлементы дизайна: стилизованная банши в цифровом обличии, алгоритмические паттерны, binary код фон.\nТипографика: современный, технологичный шрифт, четкий и читаемый.\nЦвета: градиент от темно-синего к серебристому, акценты неоновым синим.\nСтиль: минималистичный, векторный, масштабируемый, премиум.\nПодпись: \"Let AI help you to serve your money\".\n",
+        "style": "artistic",
+        "resolution": "1024x1024",
+        "aspect_ratio": "1:1",
+        "quality": "high",
+        "steps": 50,
+        "guidance_scale": 7.5,
+        "negative_prompt": "размытость, низкое качество, искажения, водяные знаки",
+        "seed": null,
+        "batch_size": 1
+      },
+      "metadata": {
+        "designer": "Ева Криэйтив",
+        "company": "Banshee Emulation Corporation",
+        "image_id": "EVA-002",
+        "title": "Banshee Emulation - Логотип и фирменный стиль",
+        "category": "branding",
+        "keywords": [
+          "logo",
+          "branding",
+          "AI",
+          "fintech",
+          "modern",
+          "minimalist"
+        ],
+        "color_palette": [
+          "#0a0a0a",
+          "#1e3a8a",
+          "#3b82f6",
+          "#60a5fa",
+          "#e5e7eb",
+          "#ffffff"
+        ],
+        "created_at": "2025-08-26T13:13:33.733241"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "https://api.sber.ru/kandinsky/v2/generate",
+      "headers": {
+        "Authorization": "Bearer YOUR_SBER_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "prompt": "\nСоздай дизайн интерфейса для Telegram бота Python programming.\nЭкран: чат-интерфейс с inline кнопками, код-блоками, эмодзи иконками.\nЭлементы: кнопки выполнения кода, меню навигации, статус безопасности, индикаторы.\nЦветовая схема: темная тема, зеленые акценты для кода, синие для кнопок.\nСтиль: современный мобильный UI, читаемые шрифты, интуитивная навигация.\nДетали: Python syntax highlighting, прогресс-бары, уведомления.\nBranding: логотип Banshee Emulation в углу.\n",
+        "style": "artistic",
+        "resolution": "1024x768",
+        "aspect_ratio": "4:3",
+        "quality": "high",
+        "steps": 50,
+        "guidance_scale": 7.5,
+        "negative_prompt": "размытость, низкое качество, искажения, водяные знаки",
+        "seed": null,
+        "batch_size": 1
+      },
+      "metadata": {
+        "designer": "Ева Криэйтив",
+        "company": "Banshee Emulation Corporation",
+        "image_id": "EVA-003",
+        "title": "Python Bot Interface - UI/UX дизайн",
+        "category": "interface_design",
+        "keywords": [
+          "UI",
+          "UX",
+          "telegram",
+          "bot",
+          "mobile",
+          "dark_theme",
+          "coding"
+        ],
+        "color_palette": [
+          "#0d1117",
+          "#21262d",
+          "#30363d",
+          "#58a6ff",
+          "#7c3aed",
+          "#10b981"
+        ],
+        "created_at": "2025-08-26T13:13:33.733243"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "https://api.sber.ru/kandinsky/v2/generate",
+      "headers": {
+        "Authorization": "Bearer YOUR_SBER_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "prompt": "\nРазработай дизайн executive dashboard для CEO компании.\nЭкран: большой мониторный интерфейс с виджетами, графиками, метриками.\nДанные: финансовые показатели (+127% рост), активные проекты (12), цель $2.1B.\nВиджеты: real-time графики, круговые диаграммы, карты, timeline проектов.\nЦвета: темная премиум тема, золотые акценты для прибыли, красные для рисков.\nСтиль: минималистичный, информативный, профессиональный, high-tech.\nЭлементы: AI предсказания, market trends, team status, security alerts.\n",
+        "style": "artistic",
+        "resolution": "1920x1080",
+        "aspect_ratio": "16:9",
+        "quality": "high",
+        "steps": 50,
+        "guidance_scale": 7.5,
+        "negative_prompt": "размытость, низкое качество, искажения, водяные знаки",
+        "seed": null,
+        "batch_size": 1
+      },
+      "metadata": {
+        "designer": "Ева Криэйтив",
+        "company": "Banshee Emulation Corporation",
+        "image_id": "EVA-004",
+        "title": "CCCC Command Center - Executive Dashboard",
+        "category": "dashboard_design",
+        "keywords": [
+          "dashboard",
+          "executive",
+          "analytics",
+          "fintech",
+          "premium",
+          "data_viz"
+        ],
+        "color_palette": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#fbbf24",
+          "#ef4444",
+          "#06b6d4"
+        ],
+        "created_at": "2025-08-26T13:13:33.733244"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "https://api.sber.ru/kandinsky/v2/generate",
+      "headers": {
+        "Authorization": "Bearer YOUR_SBER_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "prompt": "\nСоздай стилизованную иллюстрацию команды Banshee Emulation.\nПерсонажи: CEO Claude (лидер в центре), CTO SERFCODER (с ноутбуком), \nМихал Узорный (офицер безопасности), Доктор 228 (с медицинскими элементами),\nЕва (дизайнер с планшетом).\nСтиль: современная векторная иллюстрация, изометрия или flat design.\nОкружение: современный офис, AI-технологии, мониторы с данными.\nЦвета: корпоративная палитра Banshee, каждый персонаж в своем цвете.\nНастроение: команда профессионалов, инновации, успех, технологичность.\nДетали: каждый с атрибутами профессии, фон с элементами AI и данных.\n",
+        "style": "artistic",
+        "resolution": "1200x800",
+        "aspect_ratio": "3:2",
+        "quality": "high",
+        "steps": 50,
+        "guidance_scale": 7.5,
+        "negative_prompt": "размытость, низкое качество, искажения, водяные знаки",
+        "seed": null,
+        "batch_size": 1
+      },
+      "metadata": {
+        "designer": "Ева Криэйтив",
+        "company": "Banshee Emulation Corporation",
+        "image_id": "EVA-005",
+        "title": "Команда Banshee Emulation - Team Visual",
+        "category": "team_illustration",
+        "keywords": [
+          "team",
+          "illustration",
+          "corporate",
+          "characters",
+          "flat_design",
+          "office"
+        ],
+        "color_palette": [
+          "#1e3a8a",
+          "#7c3aed",
+          "#059669",
+          "#dc2626",
+          "#f59e0b",
+          "#6b7280"
+        ],
+        "created_at": "2025-08-26T13:13:33.733246"
+      }
+    }
+  ]
+}

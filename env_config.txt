@@ -1,0 +1,21 @@
+# Multi-Bot Configuration
+
+# Bot Tokens
+WEB3_BOT_TOKEN=8362592312:AAFI9I6sdyabdNyj34zp2vQYbzOUy5emxkM
+GHOSP_BOT_TOKEN=8033038228:AAEVLrNyJuOTwFbuq1fiDQo3pLOAvzAKKmE
+BOAT_PARTY_BOT_TOKEN=your_boat_party_bot_token_here
+
+# Admin Configuration
+ADMIN_USER_IDS=123456789,987654321
+
+# Web3 Configuration
+ETHEREUM_RPC_URL=https://mainnet.infura.io/v3/your-project-id
+POLYGON_RPC_URL=https://polygon-rpc.com
+BSC_RPC_URL=https://bsc-dataseed.binance.org
+
+# TON Configuration
+TON_API_KEY=your_ton_api_key_here
+TON_NETWORK=mainnet
+
+# Database Configuration
+DATABASE_URL=sqlite:///multi_bot.db
